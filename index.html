@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выбор ниши приложения</title>
+<meta name="claude:search" content="Методика выбора ниши для нового iOS-приложения с подпиской: за неделю команда сужает 20–50 ниш до одной по данным о выручке конкурентов, затем за 1–2 недели делает MVP. Страница-справочник в стиле газетного разворота: воронка этапов, шкала по неделям, пороги, калькулятор срока окупаемости, оценочная карта, карточка ниши, промпт для AI-агента и словарь терминов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a team reference document, calm and exact
+   IDEA a weekly leader page: one argument, ruled panels, numbers that decide
+   PICTURE a funnel from 20–50 niches to one, beside a nine-week schedule at true scale
+   COLOUR white / night #10191e, ink, red #e3120b for what matters, slate #2e6f8e, pale panels
+   TYPE Source Serif 4 600 headings + Inter text
+   LAYOUT title and key figures across the top, picture band full width; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#555b60,#a3b0b6);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#6fb2d2);--panel:light-dark(#e3ecf0,#182730);--rule:light-dark(#c9d3d8,#2b3d47);--soft:light-dark(#b9d3df,#24485a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:14px}
+h3{font-size:21px;margin:30px 0 10px}
+p{margin:0 0 14px;max-width:70ch}
+a{color:var(--slate)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;margin-bottom:18px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.lead{font-size:18px;margin-top:16px;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.figs div{padding:12px 0 10px;border-bottom:1px solid var(--rule)}
+.figs div:nth-child(odd){padding-right:14px}
+.figs b{display:block;font:600 clamp(28px,3.4vw,38px)/1.1 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.figs .hot b{color:var(--red)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:4px 28px;margin-top:26px;font-size:15px}
+.meta p{margin:0 0 6px}
+.nav{position:relative;z-index:5;background:var(--bg);border-block:1px solid var(--rule)}
+.nav .scroll{overflow-x:auto;display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 10px;border-radius:4px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel)}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.pic{background:var(--panel)}
+.pic .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,56px)}
+.pic h2{font-size:24px}
+.fn{display:grid;gap:10px}
+.fr{display:flex;align-items:center;gap:12px}
+.fr .bar{flex:none;min-width:3.2em;height:56px;background:var(--slate);color:#fff;display:flex;align-items:center;padding:0 12px;font:600 26px/1 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.fr.win .bar{background:var(--red)}
+.fr .t{font-size:15px;line-height:1.3}
+.fr .t b{display:block}
+.fr .t span{color:var(--mute);font-size:14px}
+.tl{display:grid;grid-template-columns:minmax(8em,13em) repeat(9,minmax(0,1fr));column-gap:3px;row-gap:8px;align-items:center;font-size:14px}
+.tl .wk{font-size:13px;color:var(--mute);text-align:center;border-bottom:1px solid var(--rule);padding-bottom:4px}
+.tl .lb{line-height:1.25;padding-right:8px}
+.tl .s{height:22px;background:var(--slate)}
+.tl .s.l{background:var(--soft)}
+.tl .s.r{background:var(--red)}
+.tl .s.h{background:repeating-linear-gradient(135deg,var(--slate) 0 4px,transparent 4px 8px);outline:1px solid var(--slate);outline-offset:-1px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.sec{border-top:1px solid var(--rule)}
+.sec .wrap{max-width:1000px}
+.sn{color:var(--red);font:600 15px/1 Inter,sans-serif;display:block;margin-bottom:10px}
+.res{background:var(--panel);padding:12px 16px;margin-top:18px;max-width:none}
+.tw{overflow-x:auto;margin:14px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.grp td{font-weight:600;background:var(--panel);padding-left:8px}
+.nw{white-space:nowrap}
+.tag{font-size:13px;color:var(--slate);font-weight:500;white-space:nowrap}
+.eqs{display:grid;gap:10px;margin:14px 0 16px}
+.eq{background:var(--panel);padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:16px}
+.eq b{font-weight:600}
+.frac{display:inline-flex;flex-direction:column;text-align:center}
+.frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 6px 2px}
+.frac span:last-child{padding:2px 6px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:18px 32px}
+ul,ol{padding-left:1.3em;margin:0 0 14px;max-width:72ch}
+li{margin-bottom:8px}
+.main{border-left:4px solid var(--red);padding-left:18px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;background:var(--panel);padding:clamp(16px,3vw,28px);margin:20px 0}
+.calc label{display:block;font-size:14px;margin-bottom:12px}
+.calc input,.calc select,.sc input{display:block;width:100%;font:16px Inter,sans-serif;padding:9px 10px;min-height:44px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);margin-top:4px}
+.calc input:focus-visible,.calc select:focus-visible,.sc input:focus-visible,button:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.out .big{font:600 clamp(48px,7vw,72px)/1 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.out .verdict{font-weight:600;font-size:18px;margin:6px 0 14px}
+.meter{position:relative;height:14px;background:var(--bg);margin:8px 0 26px}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--slate)}
+.meter u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.meter u::after{content:attr(data-t);position:absolute;top:22px;left:-10px;font-size:13px;text-decoration:none;white-space:nowrap}
+.sum{font-size:14px;color:var(--mute);line-height:1.5}
+.sum div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:4px 0}
+.sum div span:last-child{color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.st-ok{color:var(--slate)}.st-risk{color:var(--ink)}.st-no{color:var(--red)}
+.w{display:flex;align-items:center;gap:8px}
+.w i{display:block;height:12px;background:var(--slate)}
+.w.top1 i{background:var(--red)}
+.sc input{width:4.2em;text-align:center;margin:0 0 0 auto}
+.sc td{vertical-align:middle}
+.sc tfoot td{font-weight:600;border-bottom:0;font-size:17px}
+.sc .best{color:var(--red)}
+.sc th input{width:100%;max-width:9em;font-weight:600;text-align:right;margin-left:auto;min-height:40px;padding:6px 8px}
+pre{background:var(--panel);padding:18px;font:14px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.copy{display:flex;align-items:center;gap:12px;margin:12px 0 8px;flex-wrap:wrap}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}
+button:hover{background:var(--slate);color:#fff}
+.ok{font-size:14px;color:var(--mute)}
+dl{display:grid;grid-template-columns:minmax(10em,16em) minmax(0,1fr);margin:0;border-top:2px solid var(--ink)}
+dt,dd{margin:0;padding:10px 0;border-bottom:1px solid var(--rule)}
+dt{font-weight:600;padding-right:16px}
+footer{background:var(--panel);font-size:14px;color:var(--mute)}
+@media(max-width:860px){.top,.pic .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.calc{grid-template-columns:minmax(0,1fr)}
+.tl{grid-template-columns:repeat(9,minmax(0,1fr));row-gap:4px}
+.tl .lb{grid-column:1/-1;padding-top:6px}
+.tl .corner{display:none}
+.fr .bar{height:46px;font-size:22px}
+dl{grid-template-columns:minmax(0,1fr)}
+dt{border-bottom:0;padding-bottom:0}
+table{font-size:13px}
+th,td{padding:6px 6px 6px 0}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+.stack td{display:block;border:0;padding:3px 0;text-align:left}
+.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}
+.stack td[data-l=""]::before{display:none}
+.stack td:empty{display:none}
+.stack tr.grp{border:0}
+.stack tr.grp td{justify-content:flex-start;padding:6px 8px}
+.stack tr.grp td::before{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.meter i{transition:width .35s ease}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<span class="tab">Методика команды</span>
+<div class="top">
+<div>
+<h1>Как за неделю выбрать нишу для iOS-приложения и окупить её за 60 дней</h1>
+<p class="lead">За неделю команда сужает выбор от 20–50 ниш до одной, ещё за 1–2 недели делает MVP — минимальную рабочую версию — и отправляет его в App Store. Ниши сравниваются по открытым данным о выручке и установках конкурентов. Главные критерии — рост ниши и срок окупаемости всех вложений: не дольше 60 дней.</p>
+</div>
+<div class="figs" aria-label="Ключевые цифры">
+<div class="hot"><b>≤ 60 дней</b><span>срок окупаемости всех вложений</span></div>
+<div><b>&gt; 25%</b><span>доля выручки новичков в нише</span></div>
+<div><b>≥ $1</b><span>выручка на установку у новичков</span></div>
+<div><b>1 + 2 нед.</b><span>выбор ниши, затем MVP</span></div>
+</div>
+</div>
+<div class="meta">
+<p><b>Команда:</b> 2 разработчика, продуктолог, маркетолог.</p>
+<p><b>Бюджет — два варианта:</b> A — $10 тыс. в месяц на рекламу; B — $10 тыс. на весь проект. Где варианты расходятся, это указано.</p>
+<p><b>Основа:</b> <a href="https://www.youtube.com/watch?v=NfQ5n-2oEOw">стрим про выбор ниши</a> канала «along | мобильные приложения» (3 декабря 2026), дополненный под команду.</p>
+<p><b>Пометки:</b> пороги без пометки взяты из стрима. <span class="tag">[ориентир]</span> — стартовое значение, на практике не проверено. <span class="tag">[допущение]</span> — значение для прикидки до первого теста. Уточнить после разбора первых 5–10 ниш.</p>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Разделы">
+<div class="scroll">
+<a href="#scheme">Схема</a><a href="#tools">Инструменты</a><a href="#profile">Профиль</a><a href="#longlist">Длинный список</a><a href="#filter">Фильтр</a><a href="#quality">Оценка</a><a href="#deep">Проверка</a><a href="#payback">Окупаемость</a><a href="#decision">Решение</a><a href="#launch">Запуск</a><a href="#card">Карточка</a><a href="#prompt">Промпт</a><a href="#glossary">Словарь</a><a href="#limits">Ограничения</a>
+</div>
+</nav>
+
+<section class="band pic" id="scheme">
+<div class="wrap">
+<div>
+<h2>От 20–50 ниш к одной за первую неделю</h2>
+<div class="fn">
+<div class="fr"><div class="bar" style="width:58%">20–50</div><div class="t"><b>Длинный список</b><span>этап 2 · AI-агент выгружает ниши</span></div></div>
+<div class="fr"><div class="bar" style="width:34%">5–10</div><div class="t"><b>Цифровой фильтр</b><span>этап 3 · рост и пороги</span></div></div>
+<div class="fr"><div class="bar" style="width:18%">3</div><div class="t"><b>Оценка и проверка</b><span>этапы 4–5 · каждая роль</span></div></div>
+<div class="fr win"><div class="bar" style="width:8%">1</div><div class="t"><b>Оценочная карта</b><span>этап 6 · срок окупаемости ≤ 60 дней</span></div></div>
+</div>
+</div>
+<div>
+<h2>Активная работа — 3 недели, решение — на 6–9-й</h2>
+<div class="tl" role="img" aria-label="Шкала по неделям: неделя 1 — выбор ниши и подготовка аккаунта; недели 2–3 — MVP и подготовка рекламы; затем 1–2 недели модерации и 2–4 недели Apple Ads">
+<div class="corner"></div><div class="wk">1</div><div class="wk">2</div><div class="wk">3</div><div class="wk">4</div><div class="wk">5</div><div class="wk">6</div><div class="wk">7</div><div class="wk">8</div><div class="wk">9</div>
+<div class="lb">Выбор ниши, этапы 1–6</div><div class="s r" style="grid-column:span 1"></div><div style="grid-column:span 8"></div>
+<div class="lb">Аккаунт разработчика и покупки</div><div class="s l"></div><div style="grid-column:span 8"></div>
+<div class="lb">MVP и отправка на модерацию</div><div></div><div class="s" style="grid-column:span 2"></div><div style="grid-column:span 6"></div>
+<div class="lb">Скриншоты, ключевые слова, кампании</div><div></div><div class="s l" style="grid-column:span 2"></div><div style="grid-column:span 6"></div>
+<div class="lb">Модерация App Store, 1–2 нед.</div><div style="grid-column:span 3"></div><div class="s"></div><div class="s h"></div><div style="grid-column:span 4"></div>
+<div class="lb">Apple Ads, 2–4 нед.</div><div style="grid-column:span 4"></div><div class="s h"></div><div class="s" style="grid-column:span 2"></div><div class="s h" style="grid-column:span 2"></div>
+</div>
+<p class="note">Штриховка — время, которое зависит от модерации и набора статистики. Модерация иногда затягивается до полутора месяцев.</p>
+</div>
+</div>
+</section>
+
+<section class="band sec" id="tools">
+<div class="wrap">
+<span class="sn">Этап 0</span>
+<h2>Инструменты: спай-сервис, AI-агент и рекламные кабинеты</h2>
+<p>Данные спай-сервисов приблизительные (±30%), поэтому их используют для сравнения ниш, а не как точные цифры.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Инструмент</th><th>Зачем</th><th>Кто пользуется</th></tr></thead>
+<tbody>
+<tr><td>Спай-сервис (AppStoreSpy, Sensor Tower, AppMagic)</td><td>Выручка, установки, даты выхода и история выручки приложений</td><td>Продуктолог</td></tr>
+<tr><td>AI-агент (например, Claude) с доступом к спай-сервису по API</td><td>Группировка ниш, расчёт метрик, разбор отзывов</td><td>Продуктолог</td></tr>
+<tr><td>Страницы приложений и отзывы в App Store</td><td>Цены подписок, рейтинг, жалобы</td><td>Продуктолог</td></tr>
+<tr><td>Кабинет Apple Ads</td><td>Популярность ключевых слов и рекомендуемые ставки</td><td>Маркетолог</td></tr>
+<tr><td>Meta Ads Library, TikTok</td><td>Реклама и контент конкурентов</td><td>Маркетолог</td></tr>
+</tbody></table></div>
+<p>Платные спай-сервисы стоят от $20 в месяц. По словам автора стрима, подключить AI-агента по API к AppStoreSpy можно на тарифе за $100 в месяц.</p>
+</div>
+</section>
+
+<section class="band sec" id="profile">
+<div class="wrap">
+<span class="sn">Этап 1 · день 1</span>
+<h2>Профиль команды задаёт пороги и каналы для всех этапов</h2>
+<p>В первый день команда фиксирует целевую выручку, вариант бюджета, компетенции и интересы.</p>
+<h3>Целевая выручка и минимальный объём ниши</h3>
+<p>Все суммы — в месяц.</p>
+<div class="eqs">
+<div class="eq"><b>Целевая выручка</b> = расходы команды + бюджет на рекламу</div>
+<div class="eq"><b>Минимальный объём ниши</b> = max($300 тыс.; 10 × целевая выручка)</div>
+</div>
+<p>Расходы команды — зарплаты или оценка стоимости её времени. Если нужно $25 тыс. в месяц, минимальный объём — $300 тыс.; если $50 тыс. — уже $500 тыс.</p>
+<h3>Бюджет и доступные каналы <span class="tag">[ориентир]</span></h3>
+<div class="tw"><table class="stack">
+<thead><tr><th></th><th>A: $10 тыс. в месяц на рекламу</th><th>B: $10 тыс. на весь проект</th></tr></thead>
+<tbody>
+<tr><td><b>Канал на старте</b></td><td>Apple Ads</td><td>Apple Ads</td></tr>
+<tr><td><b>Креативные каналы</b></td><td>Meta и TikTok, когда онбординг и пейволл проверены на Apple Ads</td><td>Нет, только органика силами маркетолога</td></tr>
+<tr><td><b>Распределение денег</b></td><td>Первый месяц $2–3 тыс. на Apple Ads, затем наращивать Meta и TikTok</td><td>$1,5–2 тыс. в месяц на 4–5 месяцев тестов, остальное в запас</td></tr>
+<tr><td><b>Какие ниши подходят</b></td><td>Новички растут через Meta и TikTok, в App Store есть поисковый спрос</td><td>Есть поисковый спрос в App Store или органический контент</td></tr>
+</tbody></table></div>
+<div class="cols">
+<div>
+<h3>Карта компетенций</h3>
+<ul>
+<li><b>Маркетолог:</b> какие каналы умеет — Apple Ads, Meta, TikTok, UGC, блогеры. Это главный фильтр по каналу.</li>
+<li><b>Разработчики:</b> стек; опыт с AI, ML, камерой, HealthKit, бэкендом.</li>
+<li><b>Продуктолог:</b> предметные области, где есть экспертиза.</li>
+</ul>
+</div>
+<div>
+<h3>Интересы</h3>
+<p>Каждый пишет 5–10 тем. Нишу берут, только если ею всерьёз интересуются хотя бы продуктолог и ещё один человек: с приложением придётся работать каждый день.</p>
+</div>
+</div>
+<p class="res"><b>Результат:</b> целевая выручка, минимальный объём ниши, вариант бюджета, доступные каналы, карта компетенций, общий список тем.</p>
+</div>
+</section>
+
+<section class="band sec" id="longlist">
+<div class="wrap">
+<span class="sn">Этап 2</span>
+<h2>Длинный список: ниша — это ключевое слово в названии</h2>
+<p>Нишу задаёт ключевое слово в названии приложений, которые решают одну задачу для похожей аудитории. Например, <code>calorie</code> объединяет счётчики калорий, а <code>GLP-1</code> — приложения для тех, кто худеет на препаратах. Категории App Store вроде Health &amp; Fitness для этого слишком широкие.</p>
+<ul>
+<li>AI-агент подбирает ключевые слова по темам из этапа 1 и выгружает приложения каждой ниши.</li>
+<li>Выгружаются <b>все</b> приложения, включая те, что ничего не зарабатывают: без них не посчитать долю успешных запусков.</li>
+<li>Внутри ниш выделяются подниши — разные подходы к одной теме. В библейской тематике это, например, виджеты с цитатами, лента AI-видео и замена бесконечной ленты соцсетей.</li>
+</ul>
+<p class="res"><b>Результат:</b> 20–50 ниш с выручкой, установками и датами выхода приложений.</p>
+</div>
+</section>
+
+<section class="band sec" id="filter">
+<div class="wrap">
+<span class="sn">Этап 3</span>
+<h2>Цифровой фильтр оставляет 5–10 растущих ниш</h2>
+<p>Главный критерий на этом этапе — рост ниши за последние два года; второй главный, срок окупаемости всех вложений, считается на этапе 5. <b>Новички</b> — приложения, вышедшие за последние 24 месяца. <b>Цель</b> — целевая выручка из этапа 1. <b>RPD</b> — выручка на одну установку.</p>
+<h3>Обязательные пороги: не прошла хотя бы один — отсев</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Метрика</th><th>Как считать</th><th>Порог</th></tr></thead>
+<tbody>
+<tr><td><b>1. Рост</b></td><td>Выручка новичков ÷ выручка ниши</td><td>больше 25%</td></tr>
+<tr><td><b>2. Динамика</b></td><td>Выручка ниши сейчас против 6 и 12 месяцев назад</td><td>не падает <span class="tag">[ориентир]</span></td></tr>
+<tr><td><b>3. RPD новичков</b></td><td>Выручка новичков за месяц ÷ их установки за месяц</td><td>не ниже $1</td></tr>
+<tr><td><b>4. Концентрация</b></td><td>Доля выручки лидера и трёх лидеров вместе</td><td>лидер меньше 50%, топ-3 меньше 80% <span class="tag">[ориентир]</span></td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Динамика</b> ловит ниши, которые за два года выросли, но уже прошли пик.</li>
+<li><b>RPD новичков</b> честнее RPD всей ниши: у старых лидеров в выручке много продлений от давних подписчиков и бесплатного трафика за счёт бренда.</li>
+<li><b>Концентрация.</b> Если лидер держит 50–80% выручки, заходить можно только на свой риск; больше 80% — отсев.</li>
+</ul>
+<h3>Желательные пороги</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Метрика</th><th>Как считать</th><th>Порог</th></tr></thead>
+<tbody>
+<tr><td><b>5. Объём</b></td><td>Выручка ниши за месяц</td><td>не меньше минимального объёма из этапа 1</td></tr>
+<tr><td><b>6. Зарабатывающие приложения</b></td><td>Приложения с выручкой больше $1 тыс. в месяц</td><td>больше 6</td></tr>
+<tr><td><b>7. Сильные новички</b></td><td>Новички с выручкой не меньше 50% цели</td><td>не меньше 3 <span class="tag">[ориентир]</span></td></tr>
+<tr><td><b>8. Доля успешных запусков</b></td><td>Новички с выручкой ≥ 50% цели ÷ все новички</td><td>не меньше 5% <span class="tag">[ориентир]</span></td></tr>
+</tbody></table></div>
+<p>Доля успешных запусков показывает шансы в цифрах: пять сильных новичков из 20 и пять из 500 — совсем разные ниши.</p>
+<h3>Решение</h3>
+<ul>
+<li>Все обязательные пороги и не меньше 3 из 4 желательных — в шортлист.</li>
+<li>Все обязательные, но меньше 3 желательных — на свой риск.</li>
+<li>Не прошла хотя бы один обязательный — отсев.</li>
+</ul>
+<p class="res"><b>Результат:</b> шортлист из 5–10 ниш.</p>
+</div>
+</section>
+
+<section class="band sec" id="quality">
+<div class="wrap">
+<span class="sn">Этап 4</span>
+<h2>Каждая роль проверяет шортлист, остаются три ниши</h2>
+<div class="tw"><table class="stack">
+<thead><tr><th>Критерий</th><th>Кто оценивает</th><th>Как</th></tr></thead>
+<tbody>
+<tr><td><b>Интерес команды</b></td><td>Все</td><td>Оценка от 1 до 5 от каждого</td></tr>
+<tr><td><b>Частота использования и удержание</b></td><td>Продуктолог</td><td>Как часто нужно приложение: ежедневно, еженедельно или один раз. Какие подписки у топ-10: недельные, месячные, годовые. Если почти все недельные, удержание, скорее всего, слабое. Если в спай-сервисе есть данные об активных пользователях или удержании, их тоже учитывают</td></tr>
+<tr><td><b>Слабости конкурентов</b></td><td>Продуктолог</td><td>Средний рейтинг топ-10 и отзывы на 1–3 звезды за 6 месяцев, сгруппированные AI-агентом. Хороший знак — 2–3 повторяющиеся жалобы, которые команда может закрыть. Плохой — рейтинг 4,7 и выше и жалобы только на цену <span class="tag">[ориентир]</span></td></tr>
+<tr><td><b>Масштабируемость</b></td><td>Маркетолог</td><td>Растут ли новички через Meta и TikTok: видно ли их креативы и контент. Ниша, которая живёт только поиском в App Store, может упереться в потолок Apple Ads</td></tr>
+<tr><td><b>Сложность MVP</b></td><td>Разработчики</td><td>Сколько займёт первая версия, ориентир 1–2 недели <span class="tag">[ориентир]</span>. Защиту от клонов (AI-обработка, интеграции, свой контент) наращивают после того, как ниша подтвердится. Если продукт не работает без сложной функции, ниша не подходит для быстрого старта</td></tr>
+<tr><td><b>Совпадение с компетенциями</b></td><td>Каждый по своей роли</td><td>Оценка от 1 до 5</td></tr>
+<tr><td><b>Стоп-лист</b></td><td>Продуктолог</td><td>Отсев: старые ниши без роста (риск отказа App Store за «design spam»), астрология и таро, утилиты с низким RPD, монополист, ниша держится на web2app</td></tr>
+</tbody></table></div>
+<p class="res"><b>Результат:</b> топ-3 ниши.</p>
+</div>
+</section>
+
+<section class="band sec" id="deep">
+<div class="wrap">
+<span class="sn">Этап 5</span>
+<h2>Глубокая проверка: подход для входа, срок MVP и окупаемость рекламы</h2>
+<p>Три роли параллельно проверяют топ-3 ниши.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Кто</th><th>Что делает</th><th>Результат</th></tr></thead>
+<tbody>
+<tr><td><b>Продуктолог</b></td><td>Разбирает топ-5 конкурентов: онбординг, пейволл, цены, ключевые функции. Проводит 5–10 интервью с целевой аудиторией</td><td>Карта болей пользователей и подход для входа в нишу</td></tr>
+<tr><td><b>Маркетолог</b></td><td>Смотрит популярность ключевых слов и ставки в Apple Ads, креативы в Meta Ads Library, блогеров и контент в TikTok</td><td>Оценка стоимости установки по каналам</td></tr>
+<tr><td><b>Разработчики</b></td><td>Оценивают MVP: сроки, технические риски, внешние зависимости, себестоимость AI на одного пользователя</td><td>Срок разработки и себестоимость пользователя</td></tr>
+</tbody></table></div>
+<h3>Окупаемость рекламы</h3>
+<div class="eqs">
+<div class="eq"><b>Стоимость установки</b> ≈ <span class="frac"><span>ставка за тап по главным ключевым словам</span><span>конверсия из тапа в установку</span></span></div>
+<div class="eq"><b>Окупаемость</b> = <span class="frac"><span>RPD новичков</span><span>стоимость установки</span></span></div>
+</div>
+<p>Ставку за тап берут из рекомендуемого диапазона, который кабинет Apple Ads показывает для ключевых слов. Конверсию из тапа в установку до теста никто не знает: для прикидки берут 40% <span class="tag">[допущение]</span>, после теста подставляют свою.</p>
+<div class="tw"><table>
+<thead><tr><th>Окупаемость</th><th>Вывод <span class="tag">[ориентир]</span></th></tr></thead>
+<tbody>
+<tr><td class="nw">1 и выше</td><td>Реклама потенциально окупается</td></tr>
+<tr><td class="nw">0,7–1</td><td>Только при сильном удержании и годовых подписках</td></tr>
+<tr><td class="nw">ниже 0,7</td><td>Отсев для платного канала</td></tr>
+</tbody></table></div>
+<p>Заранее так можно оценить только Apple Ads. Для Meta и TikTok сигнал даёт проверочный тест на этапе 6.</p>
+</div>
+</section>
+
+<section class="band sec" id="payback">
+<div class="wrap">
+<span class="sn">Этап 5 · главный критерий</span>
+<h2>Все вложения должны вернуться за 60 дней после запуска рекламы</h2>
+<div class="main">
+<p>Ниша подходит, если все вложения в неё возвращаются не дольше чем за 60 дней после запуска рекламы; чем быстрее, тем лучше.</p>
+<p><b>Вложения до запуска</b> — всё, что потрачено до первой рекламы: время команды на выбор ниши и MVP, инструменты (спай-сервис, аккаунт разработчика), проверочный тест. Текущие расходы после запуска — реклама и работа команды — вычитаются из прибыли.</p>
+</div>
+<div class="eqs">
+<div class="eq"><b>Установки в месяц</b> = <span class="frac"><span>бюджет на рекламу</span><span>стоимость установки</span></span></div>
+<div class="eq"><b>Чистая прибыль в месяц</b> = установки × RPD новичков × 0,85 − реклама − расходы команды</div>
+<div class="eq"><b>Срок окупаемости, дней</b> = <span class="frac"><span>вложения до запуска</span><span>чистая прибыль в месяц</span></span> × 30</div>
+</div>
+<p>Коэффициент 0,85 — доля выручки после комиссии Apple 15% для участников программы для небольших разработчиков (Small Business Program); без неё — 0,7.</p>
+
+<div class="calc" id="calc">
+<div>
+<label for="c-inv">Вложения до запуска, $<input id="c-inv" type="number" inputmode="decimal" min="0" step="500" value="15000"></label>
+<label for="c-ads">Бюджет на рекламу в месяц, $<input id="c-ads" type="number" inputmode="decimal" min="0" step="500" value="10000"></label>
+<label for="c-cpi">Стоимость установки (CPI), $<input id="c-cpi" type="number" inputmode="decimal" min="0.01" step="0.1" value="2"></label>
+<label for="c-rpd">RPD новичков, $<input id="c-rpd" type="number" inputmode="decimal" min="0" step="0.1" value="8"></label>
+<label for="c-team">Расходы команды в месяц, $<input id="c-team" type="number" inputmode="decimal" min="0" step="500" value="15000"></label>
+<label for="c-k">Комиссия Apple<select id="c-k"><option value="0.85">15%, Small Business Program — 0,85</option><option value="0.7">30% — 0,7</option></select></label>
+<button type="button" id="c-reset">Вернуть пример</button>
+</div>
+<div class="out" aria-live="polite">
+<div class="big" id="o-days">50 дней</div>
+<div class="verdict" id="o-verdict">Проходит</div>
+<div class="meter" aria-hidden="true"><i id="o-bar"></i><u style="left:50%" data-t="60"></u><u style="left:75%" data-t="90"></u></div>
+<div class="sum" id="o-sum"></div>
+<p class="note">Пример из методики: $15 тыс. вложений и $9 тыс. чистой прибыли в месяц дают 50 дней. Подставьте свои цифры.</p>
+</div>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>Прогноз срока окупаемости</th><th>Решение</th></tr></thead>
+<tbody>
+<tr><td class="nw">до 60 дней</td><td>Проходит; чем короче срок, тем выше оценка</td></tr>
+<tr><td class="nw">60–90 дней</td><td>На свой риск <span class="tag">[ориентир]</span></td></tr>
+<tr><td>больше 90 дней или прибыль ≤ 0</td><td>Отсев</td></tr>
+</tbody></table></div>
+<p>Прогноз до запуска грубый: в первые недели выручка на установку у нового приложения ниже, чем у устоявшихся новичков. После теста срок пересчитывается на фактических данных (этап 7).</p>
+<p class="res"><b>Результат этапа 5:</b> по каждой из трёх ниш — подход для входа, срок MVP, себестоимость пользователя, окупаемость рекламы и прогноз срока окупаемости всех вложений.</p>
+</div>
+</section>
+
+<section class="band sec" id="decision">
+<div class="wrap">
+<span class="sn">Этап 6 · конец недели 1</span>
+<h2>Одна ниша по оценочной карте; тест на лендинге — только при равных финалистах</h2>
+<p>Проверочный тест на лендинге нужен, только если два финалиста идут вровень: при MVP за 1–2 недели само приложение в Apple Ads проверит нишу точнее.</p>
+<h3>Проверочный тест <span class="tag">[ориентир]</span></h3>
+<ul>
+<li>Под каждую из двух ниш делается лендинг с листом ожидания.</li>
+<li>На каждую запускается реклама на $300–500. В варианте B это $600–1 000 из общего бюджета.</li>
+<li>Сравниваются кликабельность и стоимость одной заявки. Тест занимает 3–5 дней и на столько же сдвигает старт MVP.</li>
+</ul>
+<h3>Оценочная карта <span class="tag">[ориентир]</span></h3>
+<p>Срок окупаемости всех вложений — обязательный фильтр перед картой: в неё попадают только ниши с прогнозом не дольше 60 дней (60–90 дней — на свой риск). Каждый ставит оценки от 1 до 5 самостоятельно, потом команда обсуждает расхождения. Итог — взвешенная сумма; результаты проверочного теста учитываются в оценках.</p>
+<div class="tw"><table class="sc" id="sc">
+<thead><tr><th>Критерий</th><th>Вес</th><th class="n"><input id="sc-n0" aria-label="Название ниши 1" value="Ниша А"></th><th class="n"><input id="sc-n1" aria-label="Название ниши 2" value="Ниша Б"></th><th class="n"><input id="sc-n2" aria-label="Название ниши 3" value="Ниша В"></th></tr></thead>
+<tbody id="sc-body"></tbody>
+<tfoot><tr><td>Итог из 5</td><td></td><td class="n" id="sc-t0"></td><td class="n" id="sc-t1"></td><td class="n" id="sc-t2"></td></tr></tfoot>
+</table></div>
+<p class="note">Оценки в таблице — пример; впишите свои от 1 до 5, итог пересчитается и запомнится в этом браузере.</p>
+<p class="res"><b>Результат:</b> одна ниша и основной подход для входа.</p>
+</div>
+</section>
+
+<section class="band sec" id="launch">
+<div class="wrap">
+<span class="sn">Этап 7 · недели 2–9</span>
+<h2>Запуск: три недели работы, дальше ждём модерацию и статистику</h2>
+<p>Активная работа над запуском занимает недели 2–3: MVP и отправка в App Store. Дальше от команды мало что зависит: 1–2 недели модерации и 2–4 недели рекламы в Apple Ads, чтобы проверить воронку на реальных данных.</p>
+<ol>
+<li><b>Неделя 1 — подготовка параллельно с выбором ниши.</b> Аккаунт разработчика и настройка встроенных покупок Apple. Регистрация аккаунта на компанию или на другой регион может занять время, поэтому её начинают в первый день.</li>
+<li><b>Недели 2–3 — MVP.</b> Главная функция, онбординг, пейволл и аналитика. Монетизация через встроенные покупки Apple подключается с первого релиза. В конце — отправка на модерацию.</li>
+<li><b>Недели 2–3 — подготовка рекламы.</b> Маркетолог параллельно готовит скриншоты, ключевые слова и кампании Apple Ads.</li>
+<li><b>2–3 подхода в одном приложении.</b> Отдельные страницы продукта в App Store (custom product pages) под разные группы ключевых слов в Apple Ads и разные варианты онбординга.</li>
+<li><b>Выбор стран</b> под канал: AI-агент сравнивает, где больше шансов.</li>
+<li><b>Модерация App Store — 1–2 недели.</b> По словам автора стрима, иногда она затягивается до полутора месяцев; от команды это не зависит.</li>
+<li><b>2–4 недели Apple Ads.</b> Стоимость установки видна в первые дни, конверсия в оплату — после окончания пробного периода, удержание — после первых продлений. Бюджета должно хватить на статистику: $200 дадут около 100 установок и 2–3 покупки, этого мало для выводов.</li>
+<li><b>Пересчёт окупаемости</b> на реальных данных: фактическая стоимость установки и выручка на установку. До 60 дней — масштабировать; больше — менять онбординг, пейволл или ключевые слова; если не удаётся уложиться в 90 дней — менять нишу <span class="tag">[ориентир]</span>.</li>
+<li><b>Масштабирование.</b> Если воронка работает, в варианте A маркетолог переносит рекламу в Meta и TikTok, в варианте B усиливает органику.</li>
+</ol>
+</div>
+</section>
+
+<section class="band sec" id="card">
+<div class="wrap">
+<h2>Карточка ниши заполняется на каждую нишу из шортлиста</h2>
+<p>Скопируйте карточку в таблицу и впишите значения в последний столбец. Сверху — <b>ниша (ключевое слово)</b> и <b>подниша / подход</b>.</p>
+<div class="copy"><button type="button" id="cp-card">Скопировать карточку</button><span class="ok" id="cp-card-ok"></span></div>
+<div class="tw"><table class="stack" id="card-t">
+<thead><tr><th>Показатель</th><th>Порог</th><th>Значение</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Обязательные пороги</td></tr>
+<tr><td>Доля выручки новичков</td><td>&gt; 25%</td><td></td></tr>
+<tr><td>Выручка: сейчас / 6 мес / 12 мес назад</td><td>не падает</td><td></td></tr>
+<tr><td>RPD новичков, $</td><td>≥ $1</td><td></td></tr>
+<tr><td>Доля лидера / топ-3</td><td>&lt; 50% / &lt; 80%</td><td></td></tr>
+<tr class="grp"><td colspan="3">Желательные пороги</td></tr>
+<tr><td>Объём, $ в месяц</td><td>≥ минимального объёма</td><td></td></tr>
+<tr><td>Приложений с выручкой &gt; $1 тыс. в месяц</td><td>&gt; 6</td><td></td></tr>
+<tr><td>Новичков с выручкой ≥ 50% цели</td><td>≥ 3</td><td></td></tr>
+<tr><td>Доля успешных запусков</td><td>≥ 5%</td><td></td></tr>
+<tr class="grp"><td colspan="3">Качественная оценка</td></tr>
+<tr><td>Интерес команды (средняя оценка)</td><td>1–5</td><td></td></tr>
+<tr><td>Частота использования</td><td>ежедневно / в неделю / разово</td><td></td></tr>
+<tr><td>Подписки у топ-10: неделя / месяц / год</td><td>доли в %</td><td></td></tr>
+<tr><td>Рейтинг топ-10 и главные жалобы</td><td>—</td><td></td></tr>
+<tr><td>Масштабируемость: новички в Meta и TikTok</td><td>есть / нет</td><td></td></tr>
+<tr><td>Срок MVP, недель</td><td>1–2</td><td></td></tr>
+<tr><td>Совпадение с компетенциями: маркетинг / разработка / продукт</td><td>1–5 каждое</td><td></td></tr>
+<tr><td>Стоп-лист</td><td>нет совпадений</td><td></td></tr>
+<tr class="grp"><td colspan="3">Глубокая проверка</td></tr>
+<tr><td>Боли пользователей и подход для входа</td><td>—</td><td></td></tr>
+<tr><td>Популярность ключевых слов / ставка за тап</td><td>—</td><td></td></tr>
+<tr><td>Окупаемость рекламы (RPD новичков ÷ стоимость установки)</td><td>≥ 1</td><td></td></tr>
+<tr><td>Вложения до запуска, $</td><td>—</td><td></td></tr>
+<tr><td><b>Прогноз срока окупаемости всех вложений, дней</b></td><td><b>≤ 60</b></td><td></td></tr>
+<tr><td>Себестоимость пользователя</td><td>—</td><td></td></tr>
+<tr><td>Проверочный тест: кликабельность / стоимость заявки</td><td>—</td><td></td></tr>
+<tr class="grp"><td colspan="3">Итог</td></tr>
+<tr><td>Балл по оценочной карте</td><td>—</td><td></td></tr>
+<tr><td>Решение</td><td>выбрана / резерв / отсев</td><td></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band sec" id="prompt">
+<div class="wrap">
+<h2>Промпт для AI-агента закрывает этапы 2–3 и часть этапа 4</h2>
+<p>Дайте его агенту с доступом к спай-сервису, подставив данные из профиля команды вместо квадратных скобок.</p>
+<div class="copy"><button type="button" id="cp-prompt">Скопировать промпт</button><span class="ok" id="cp-prompt-ok"></span></div>
+<pre id="prompt-text">Ты — аналитик рынка мобильных приложений. У тебя есть доступ к данным [название спай-сервиса]: выручка и установки за месяц, история выручки и дата выхода каждого приложения в App Store.
+
+Мы — команда: 2 разработчика, продуктолог, маркетолог.
+Темы, которые нам интересны: [список].
+Целевая выручка: [$ в месяц]. Минимальный объём ниши: [$ в месяц].
+Каналы, которые умеет маркетолог: [список].
+
+Задача:
+1. Для каждой темы найди ключевые слова в названиях приложений, которые решают одну задачу для одной аудитории. Одно ключевое слово = одна ниша. Отметь подниши.
+2. Для каждой ниши выгрузи ВСЕ приложения, включая незарабатывающие. Новички = вышедшие за последние 24 месяца.
+3. Посчитай:
+   - выручку ниши за месяц сейчас, 6 и 12 месяцев назад;
+   - долю выручки новичков;
+   - RPD новичков = выручка новичков за месяц / их установки за месяц;
+   - долю выручки лидера и трёх лидеров вместе;
+   - число приложений с выручкой &gt; $1 тыс./мес;
+   - число новичков с выручкой ≥ [50% целевой выручки];
+   - долю успешных запусков = такие новички / все новички.
+4. Проверь пороги.
+   Обязательные: доля новичков &gt; 25%; выручка сейчас ≥ выручки 6 мес назад; RPD новичков ≥ $1; лидер &lt; 50% и топ-3 &lt; 80%.
+   Желательные: объём ≥ минимального объёма; &gt; 6 приложений с выручкой &gt; $1 тыс.; ≥ 3 новичков с выручкой ≥ 50% цели; доля успешных запусков ≥ 5%.
+   Решение: все обязательные и ≥ 3 желательных — «шортлист»; все обязательные и меньше 3 желательных — «на свой риск»; иначе — «отсев».
+5. Для ниш из шортлиста:
+   - средний рейтинг топ-10 и 3 главные группы жалоб из отзывов на 1–3 звезды за последние 6 месяцев (если у тебя есть доступ к отзывам);
+   - соотношение недельных, месячных и годовых подписок у топ-10;
+   - признаки, через какие каналы растут новички, особенно Meta и TikTok.
+6. Выведи таблицу, отсортированную по доле выручки новичков.
+
+Не придумывай данные. Если метрику нельзя посчитать, так и напиши.</pre>
+</div>
+</section>
+
+<section class="band sec" id="glossary">
+<div class="wrap">
+<h2>Словарь терминов</h2>
+<dl>
+<dt>MVP (minimum viable product)</dt><dd>Минимальная рабочая версия приложения: главная функция, онбординг, пейволл и аналитика. Нужна, чтобы быстро проверить, будут ли люди платить</dd>
+<dt>Ниша</dt><dd>Приложения с общим ключевым словом в названии, которые решают одну задачу для похожей аудитории</dd>
+<dt>Подниша</dt><dd>Отдельный подход внутри ниши: например, виджеты с цитатами или лента AI-видео в библейской тематике</dd>
+<dt>Новички</dt><dd>Приложения ниши, вышедшие за последние 24 месяца</dd>
+<dt>Спай-сервис</dt><dd>Сервис с оценками выручки, установок и рекламы чужих приложений (AppStoreSpy, Sensor Tower, AppMagic)</dd>
+<dt>AI (artificial intelligence)</dt><dd>Искусственный интеллект</dd>
+<dt>AI-агент</dt><dd>ИИ-ассистент (например, Claude), который сам выполняет задачи: выгружает данные, считает метрики, разбирает отзывы</dd>
+<dt>API (application programming interface)</dt><dd>Программный интерфейс, через который AI-агент получает данные из сервиса напрямую</dd>
+<dt>ML (machine learning)</dt><dd>Машинное обучение</dd>
+<dt>UGC (user-generated content)</dt><dd>Рекламные ролики, снятые от лица обычных пользователей</dd>
+<dt>RPD (revenue per download)</dt><dd>Выручка на одну установку: выручка за месяц ÷ установки за месяц</dd>
+<dt>CPI (cost per install)</dt><dd>Стоимость установки: сколько реклама берёт за одно скачивание приложения</dd>
+<dt>CPT (cost per tap)</dt><dd>Ставка за тап: цена одного нажатия на рекламу в Apple Ads</dd>
+<dt>Окупаемость рекламы</dt><dd>RPD новичков ÷ стоимость установки; 1 и выше — реклама потенциально окупается</dd>
+<dt>Срок окупаемости всех вложений</dt><dd>Сколько дней после запуска рекламы нужно, чтобы чистая прибыль вернула все вложения до запуска; цель — не больше 60 дней</dd>
+<dt>Вложения до запуска</dt><dd>Всё, что потрачено до первой рекламы: время команды на выбор ниши и MVP, инструменты, проверочный тест</dd>
+<dt>Доля успешных запусков</dt><dd>Новички с выручкой ≥ 50% цели ÷ все новички ниши</dd>
+<dt>Онбординг</dt><dd>Первые экраны после установки, которые знакомят с приложением и подводят к покупке</dd>
+<dt>Пейволл</dt><dd>Экран оплаты подписки</dd>
+<dt>Tier-1</dt><dd>Страны с самой платёжеспособной аудиторией и самым дорогим трафиком, прежде всего США</dd>
+<dt>Web2app</dt><dd>Оплата на сайте с переходом в приложение: комиссия ниже, но привлечение примерно на 30% дороже, и Apple Ads не использовать</dd>
+<dt>Design spam</dt><dd>Причина отказа App Store для приложений, похожих на множество уже существующих клонов</dd>
+<dt>iOS</dt><dd>Операционная система iPhone; приложения для неё распространяются через App Store</dd>
+</dl>
+</div>
+</section>
+
+<section class="band sec" id="limits">
+<div class="wrap">
+<h2>Ограничения: пороги нужно откалибровать на первых нишах</h2>
+<ul>
+<li>Пороги с пометками [ориентир] и [допущение], веса оценочной карты и сроки на практике не проверены. Их стоит уточнить после разбора первых 5–10 ниш: сколько ниш проходит фильтр и не слишком ли он строгий.</li>
+<li>Расходы конкурентов на рекламу открыто не видны. Окупаемость до первого теста — только прикидка.</li>
+<li>Данные спай-сервисов приблизительные (±30%) и приходят с задержкой.</li>
+<li>Методика рассчитана на iOS. Android можно добавить позже, если стек позволит выпускать приложение на обе платформы.</li>
+<li>Автор стрима продаёт курс по этой же теме. Сама методика простая и проверяемая, но это стоит держать в уме.</li>
+</ul>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">Источник: <a href="https://www.youtube.com/watch?v=NfQ5n-2oEOw">«Запись стрима про выбор ниши»</a>, канал «along | мобильные приложения», 3 декабря 2026. Методика дополнена под команду из четырёх человек и бюджет $10 тыс.</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Math.round(n).toLocaleString('ru-RU');
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* payback calculator */
+const CF=['c-inv','c-ads','c-cpi','c-rpd','c-team','c-k'];
+const DEF={'c-inv':'15000','c-ads':'10000','c-cpi':'2','c-rpd':'8','c-team':'15000','c-k':'0.85'};
+const saved=store.get('niche-calc');
+if(saved)CF.forEach(id=>{if(saved[id]!=null)$(id).value=saved[id]});
+const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)?v:0};
+const calc=()=>{
+const inv=num('c-inv'),ads=num('c-ads'),cpi=num('c-cpi'),rpd=num('c-rpd'),team=num('c-team'),k=num('c-k');
+const inst=cpi>0?ads/cpi:0;
+const rev=inst*rpd*k;
+const profit=rev-ads-team;
+const days=profit>0?inv/profit*30:Infinity;
+const roas=cpi>0?rpd/cpi:0;
+const target=team+ads;
+const minVol=Math.max(300000,10*target);
+let v,c;
+if(!isFinite(days)){v='Отсев: прибыль не положительная';c='st-no'}
+else if(days<=60){v='Проходит';c='st-ok'}
+else if(days<=90){v='На свой риск';c='st-risk'}
+else{v='Отсев: дольше 90 дней';c='st-no'}
+$('o-days').textContent=isFinite(days)?Math.round(days)+' дн.':'—';
+$('o-days').className='big '+c;
+$('o-verdict').textContent=v;
+$('o-verdict').className='verdict '+c;
+const bar=$('o-bar');
+bar.style.width=(isFinite(days)?Math.min(days/120,1)*100:100)+'%';
+bar.style.background=c==='st-ok'?'var(--slate)':c==='st-no'?'var(--red)':'var(--ink)';
+const rows=[['Установки в месяц',Math.round(inst).toLocaleString('ru-RU')],['Выручка после комиссии',fmt(rev)],['Чистая прибыль в месяц',fmt(profit)],['Окупаемость рекламы',roas.toLocaleString('ru-RU',{maximumFractionDigits:2})],['Целевая выручка (этап 1)',fmt(target)],['Минимальный объём ниши',fmt(minVol)]];
+$('o-sum').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('');
+const s={};CF.forEach(id=>s[id]=$(id).value);store.set('niche-calc',s);
+};
+CF.forEach(id=>$(id).addEventListener('input',calc));
+$('c-reset').addEventListener('click',()=>{CF.forEach(id=>$(id).value=DEF[id]);calc()});
+calc();
+
+/* scorecard */
+const CR=[['Срок окупаемости всех вложений',25,[5,3,4]],['Рост и динамика',20,[4,5,3]],['Окупаемость рекламы',10,[4,3,4]],['Масштабируемость',10,[3,4,3]],['Совпадение с компетенциями',10,[4,3,5]],['Слабости конкурентов',10,[3,4,3]],['Интерес команды',10,[4,5,3]],['Удержание и частота использования',5,[3,3,4]]];
+const ss=store.get('niche-score');
+$('sc-body').innerHTML=CR.map((r,i)=>'<tr><td>'+r[0]+'</td><td><span class="w'+(i===0?' top1':'')+'"><i style="width:'+r[1]*2.4+'px"></i>'+r[1]+'%</span></td>'+[0,1,2].map(j=>'<td class="n"><input type="number" min="1" max="5" step="1" inputmode="numeric" id="sc-'+i+'-'+j+'" aria-label="'+r[0]+', ниша '+(j+1)+'" value="'+r[2][j]+'"></td>').join('')+'</tr>').join('');
+if(ss){Object.keys(ss).forEach(id=>{const el=$(id);if(el)el.value=ss[id]})}
+const score=()=>{
+const tot=[0,1,2].map(j=>CR.reduce((a,r,i)=>{let v=parseFloat($('sc-'+i+'-'+j).value);v=isFinite(v)?Math.min(5,Math.max(1,v)):0;return a+v*r[1]/100},0));
+const mx=Math.max(...tot);
+tot.forEach((t,j)=>{const el=$('sc-t'+j);el.textContent=t.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});el.className='n'+(t===mx?' best':'')});
+const s={};document.querySelectorAll('#sc input').forEach(el=>s[el.id]=el.value);store.set('niche-score',s);
+};
+$('sc').addEventListener('input',score);
+score();
+
+/* copy buttons */
+const copy=(btn,text,ok)=>{$(btn).addEventListener('click',()=>{const t=text();const done=m=>{$(ok).textContent=m;setTimeout(()=>$(ok).textContent='',3000)};try{navigator.clipboard.writeText(t).then(()=>done('Скопировано'),()=>done('Не удалось — выделите текст вручную'))}catch(e){done('Не удалось — выделите текст вручную')}})};
+copy('cp-prompt',()=>$('prompt-text').textContent,'cp-prompt-ok');
+copy('cp-card',()=>'Ниша (ключевое слово):\t\t\nПодниша / подход:\t\t\n'+[...$('card-t').rows].map(r=>[...r.cells].map(c=>c.textContent.trim()).join('\t')).join('\n'),'cp-card-ok');
+
+/* labels for stacked tables on phones */
+document.querySelectorAll('.stack').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent.trim());[...t.tBodies[0].rows].forEach(r=>{if(r.classList.contains('grp'))return;[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')})});
+}
+</script>
+</body>
+</html>
